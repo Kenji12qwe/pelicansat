@@ -91,6 +91,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
   .hero h1,.hero p,.hero .btn,.hero .logo{animation:none}
 }
 @media (max-width:760px){
+        
   .hero .wrap,.split{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
   .team{grid-template-columns:repeat(2,1fr)}
@@ -140,12 +141,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
   <h2>Másodlagos küldetésünk</h2>
   <div class="split" style="margin-top:28px">
     <div></div>
-    <div><p style="max-width:64ch">A PelicanSat csapat másodlagos küldetése egy irányítható visszatérő rendszer kifejlesztése. A CanSat hagyományos ejtőernyő helyett siklóernyővel (paraglider) ereszkedik a Földre. Repülés közben a fedélzeten folyamatosan méri a szél sebességét és irányát, és ezek alapján önállóan korrigálja a pályáját, hogy az előre megadott célpont közelében érjen földet.</p><p style="max-width:64ch">A szél meghatározásához két sebességet hasonlítunk össze. A GPS-vevő a CanSat talajhoz viszonyított sebességét és irányát adja. A termikus anemométerrel és a magnetométerrel kiegészített inerciális mérőegység (IMU) a levegőhöz viszonyított sebességet és a haladási irányt méri. A két vektor különbsége adja a szél sebességét és irányát az adott magasságban. A magasságot a barometrikus szenzor méri, így az ereszkedés végére a 0–1000 m-es tartomány szélprofilját is megkapjuk.</p><p style="max-width:64ch">A fedélzeti számítógép a szélvektorból kiszámolja, merre kell fordulni ahhoz, hogy a CanSat a cél felé haladjon. Két szervomotor a siklóernyő bal és jobb fékzsinórját húzva fordítja a CanSatet.</p><p style="max-width:64ch">A repülési adatokat (pozíció, magasság, szélsebesség, szélirány, kormányzási parancsok) rádión továbbítjuk a földi állomásra, és SD-kártyára is mentjük. Repülés után összevetjük a tervezett és a megtett pályát.</p></div>
-  </div>
-  <div class="cards">
-    <div class="card"><h3>Mérés</h3><p>A GPS a talajhoz, a termikus anemométerrel kiegészített IMU a levegőhöz viszonyított sebességet méri.</p></div>
-    <div class="card"><h3>Számítás</h3><p>A két sebességvektor különbsége adja a szél sebességét és irányát az adott magasságban.</p></div>
-    <div class="card"><h3>Irányított leszállás</h3><p>Két szervomotor húzza a siklóernyő fékzsinórjait, így fordul a CanSat a cél felé.</p></div>
+    <div><p style="max-width:64ch">A PelicanSat csapat másodlagos küldetése egy irányítható visszatérő rendszer kifejlesztése: a CanSat ejtőernyő helyett siklóernyővel ereszkedik, és a szél mérése alapján önállóan korrigálja a pályáját, hogy az előre megadott célpont közelében érjen földet.</p><p style="max-width:64ch">A szelet két sebesség különbségéből határozzuk meg: a GPS a talajhoz, a termikus anemométerrel és magnetométerrel kiegészített IMU a levegőhöz viszonyított sebességet méri. A repülési adatokat rádión továbbítjuk, és SD-kártyára is mentjük.</p></div>
   </div>
 </div></section>
 
@@ -153,11 +149,11 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
   <h2>Csapat</h2>
   <div class="team">
       <div class="member"><i></i><b>Debreczeni Csoma</b><span>3D</span></div>
-      <div class="member"><i></i><b>Dobos Márton</b><span>Programozás</span></div>
-      <div class="member"><i></i><b>Fazekas Márton</b><span>Elektronika</span></div>
-      <div class="member"><i></i><b>Fodor Benjámin</b><span>Népszerűsítés, weboldal</span></div>
+      <div class="member"><i></i><b>Dobos Márton</b><span>Elsődleges küldetés szoftverfejlesztés</span></div>
+      <div class="member"><i></i><b>Fazekas Márton</b><span>Elsődleges küldetés, lektronika</span></div>
+      <div class="member"><i></i><b>Fodor Benjámin</b><span>Másodlagos küldetés, népszerűsítés, weboldal</span></div>
       <div class="member"><i></i><b>Kuczy Gergely</b><span>Visszatérő rendszer fejlesztése</span></div>
-      <div class="member"><i></i><b>Mihálszky Dávid</b><span>Szoftverfejlesztés</span></div>
+      <div class="member"><i></i><b>Mihálszky Dávid</b><span>Másodlagos küldetés, szoftverfejlesztés</span></div>
       <div class="member"><i></i><b>Reviczky Roland</b><span>Mentor</span></div>
       <div class="member"><i></i><b>Marsiczki Roland</b><span>Mentor, fizikatanár</span></div>
   </div>
@@ -171,11 +167,10 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
 </main>
 <script>
 (function(){
-  var els=[].slice.call(document.querySelectorAll('section h2,.split > div,.cards .card,.team .member'));
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=[].slice.call(document.querySelectorAll('section h2,.split > div,  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   els.forEach(function(el){
     el.classList.add('rv');
-    var g=el.parentNode.querySelectorAll(':scope > .card,:scope > .member');
+    var g=el.parentNode.querySelectorAll(':scope > .member');
     if(g.length){var i=[].indexOf.call(g,el);el.style.setProperty('--d',((i%4)*0.12)+'s');}
   });
   var io=new IntersectionObserver(function(es){
