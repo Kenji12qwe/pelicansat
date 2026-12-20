@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>CanSat_weboldal</title>
-<meta name="claude:search" content="A Pelicansat CanSat csapat egyoldalas bemutatkozó weboldala: nagy narancs nyitókép, rólunk, a szélmérésre és irányított leszállásra épülő másodlagos küldetés, csapat és elérhetőségek szakasz. Világos narancs színátmenetes, tiszta, diákcsapat-stílusú oldal.">
+<meta name="claude:search" content="A Pelicansat CanSat csapat egyoldalas bemutatkozó weboldala: nagy narancs nyitókép, rólunk, a szélmérésre és irányított leszállásra épülő másodlagos küldetés, időterv, csapat és elérhetőségek szakasz. Világos narancs színátmenetes, tiszta, diákcsapat-stílusú oldal.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +90,21 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
   .rv{opacity:1;transform:none;transition:none}
   .hero h1,.hero p,.hero .btn,.hero .logo{animation:none}
 }
+.tl{list-style:none;margin:40px 0 0;padding:0 0 0 30px;border-left:3px solid var(--or);max-width:760px}
+.tl > li{position:relative;padding:0 0 30px 22px}
+.tl > li:last-child{padding-bottom:0}
+.tl > li::before{content:"";position:absolute;left:-40.5px;top:5px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.tl time{display:block;font:700 1.2rem "Bricolage Grotesque",sans-serif;color:var(--ink)}
+.tl p{margin:2px 0 0;color:var(--muted);max-width:60ch}
+.tl ul{margin:8px 0 0;padding-left:20px;color:var(--muted)}
+.tl li li{padding:0;margin:2px 0}
+.tl li.goal::before{background:var(--grad)}
+.tl li.goal p{font-weight:600;color:var(--ink)}
 @media (max-width:760px){
+  .bar .wrap{height:auto;min-height:62px;padding-top:6px;padding-bottom:6px}
+  nav{display:flex;flex-wrap:wrap;justify-content:flex-end}
+  nav a{margin-left:12px;font-size:.9rem}
+
         
   .hero .wrap,.split{grid-template-columns:1fr}
   .cards{grid-template-columns:1fr}
@@ -105,7 +119,7 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
 <body>
 <div class="bar"><div class="wrap">
   <a class="brand" href="#">Pelican<span>Sat</span></a>
-  <nav><a href="#verseny">A verseny</a><a href="#rolunk">Rólunk</a><a href="#kuldetes">Küldetés</a><a href="#csapat">Csapat</a><a href="#elerhetoseg">Elérhetőség</a></nav>
+  <nav><a href="#verseny">A verseny</a><a href="#rolunk">Rólunk</a><a href="#kuldetes">Küldetés</a><a href="#idoterv">Időterv</a><a href="#csapat">Csapat</a><a href="#elerhetoseg">Elérhetőség</a></nav>
 </div></div>
 
 <header class="hero"><div class="wrap">
@@ -145,6 +159,19 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
   </div>
 </div></section>
 
+<section id="idoterv"><div class="wrap">
+  <h2>Időterv</h2>
+  <ol class="tl">
+    <li><time>2026 okt–nov</time><p>A csapat összeáll</p></li>
+    <li><time>2026 november</time><p>Részvétel képzéseken</p></li>
+    <li><time>2026 nov–dec</time><p>A PDR és a motivációs levél megírása</p></li>
+    <li><time>2026 dec – 2027 jan</time><p>Tervezés, gyártás és hosszú idejű tesztelés</p><ul><li>Elektronika és 3D mechanika tervezése, gyártása</li><li>A paraglider tervezése, gyártása</li><li>A kész CanSat hosszú idejű működtetése, tesztelése</li><li>A programkód frissítése, a számítási eljárások véglegesítése (másodlagos küldetés)</li></ul></li>
+    <li><time>2027 február</time><p>Ejtőernyő- és szoftvertesztelés</p></li>
+    <li><time>2027 március</time><p>A második CanSat példány (tartalék) elkészítése, felélesztés</p></li>
+    <li class="goal"><time>2027 április</time><p>A CanSat verseny megnyerése</p></li>
+  </ol>
+</div></section>
+
 <section id="csapat"><div class="wrap">
   <h2>Csapat</h2>
   <div class="team">
@@ -167,10 +194,11 @@ footer::before{content:"";position:absolute;inset:0 0 auto;height:4px;background
 </main>
 <script>
 (function(){
-  var els=[].slice.call(document.querySelectorAll('section h2,.split > div,  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var els=[].slice.call(document.querySelectorAll('section h2,.split > div,.team .member,.tl > li'));
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   els.forEach(function(el){
     el.classList.add('rv');
-    var g=el.parentNode.querySelectorAll(':scope > .member');
+    var g=el.parentNode.querySelectorAll(':scope > .member,:scope > li');
     if(g.length){var i=[].indexOf.call(g,el);el.style.setProperty('--d',((i%4)*0.12)+'s');}
   });
   var io=new IntersectionObserver(function(es){
